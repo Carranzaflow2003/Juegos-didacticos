@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz de Matemáticas - Sexto Grado</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        text-align: center;
+        padding: 20px;
+        color: #333;
+    }
+
+    .quiz-container {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        max-width: 700px;
+        margin: auto;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #ff6f61;
+    }
+
+    .question {
+        font-size: 20px;
+        margin: 20px 0;
+    }
+
+    .option {
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        width: 80%;
+        border-radius: 10px;
+        border: none;
+        background-color: #f0f0f0;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .option:hover {
+        background-color: #ffe066;
+    }
+
+    .feedback {
+        font-size: 18px;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .score {
+        font-size: 22px;
+        margin-bottom: 15px;
+        color: #2b9348;
+    }
+
+    .next-btn {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        background-color: #ff6f61;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        display: none;
+    }
+
+    .next-btn:hover {
+        background-color: #ff3b2e;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>🎉 Quiz de Matemáticas 🎉</h1>
+    <div class="score">Puntos: <span id="score">0</span></div>
+    <div id="quiz"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Siguiente ➡</button>
+</div>
+
+<script>
+const questions = [
+{
+    question: "¿Cuánto es 25% de 200?",
+    options: ["25", "50", "75", "100"],
+    correct: 1,
+    correctMsg: "✅ ¡Excelente! 25% es la cuarta parte de 200, que es 50. 📘 Dato curioso: El símbolo % significa 'por cada 100'.",
+    wrongMsg: "❌ No es correcto. 25% significa 25 de cada 100. 💡 Pista: Divide 200 entre 4."
+},
+{
+    question: "¿Cuál es el resultado de 3/4 + 1/4?",
+    options: ["4/8", "1", "2/4", "3/8"],
+    correct: 1,
+    correctMsg: "✅ ¡Muy bien! 3/4 + 1/4 = 4/4 = 1. 📘 Dato curioso: Cuando el numerador y denominador son iguales, la fracción vale 1.",
+    wrongMsg: "❌ Incorrecto. Recuerda que se suman los numeradores si el denominador es igual. 💡 Pista: 3 + 1 = 4."
+},
+{
+    question: "¿Cuál es el área de un rectángulo de 5 cm por 8 cm?",
+    options: ["13 cm²", "40 cm²", "26 cm²", "35 cm²"],
+    correct: 1,
+    correctMsg: "✅ ¡Correcto! 5 × 8 = 40 cm². 📘 Dato curioso: El área siempre se mide en unidades cuadradas.",
+    wrongMsg: "❌ No es correcto. El área se obtiene multiplicando base por altura. 💡 Pista: 5 × 8."
+},
+{
+    question: "¿Cuánto es 2³?",
+    options: ["6", "8", "9", "4"],
+    correct: 1,
+    correctMsg: "✅ ¡Genial! 2³ significa 2×2×2 = 8. 📘 Dato curioso: El número pequeño arriba se llama exponente.",
+    wrongMsg: "❌ Incorrecto. Un exponente indica multiplicación repetida. 💡 Pista: Multiplica 2 tres veces."
+},
+{
+    question: "Si un triángulo tiene base 10 cm y altura 6 cm, ¿cuál es su área?",
+    options: ["60 cm²", "30 cm²", "16 cm²", "36 cm²"],
+    correct: 1,
+    correctMsg: "✅ ¡Fantástico! (10 × 6) ÷ 2 = 30 cm². 📘 Dato curioso: El área del triángulo siempre es la mitad del rectángulo equivalente.",
+    wrongMsg: "❌ No es correcto. Recuerda dividir entre 2 después de multiplicar. 💡 Pista: (10 × 6) ÷ 2."
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    const quizDiv = document.getElementById("quiz");
+    const feedbackDiv = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+
+    feedbackDiv.innerHTML = "";
+    nextBtn.style.display = "none";
+
+    if (currentQuestion < questions.length) {
+        const q = questions[currentQuestion];
+        quizDiv.innerHTML = `<div class="question">${q.question}</div>`;
+        q.options.forEach((option, index) => {
+            quizDiv.innerHTML += `<button class="option" onclick="checkAnswer(${index})">${option}</button>`;
+        });
+    } else {
+        quizDiv.innerHTML = `<h2>🎊 ¡Quiz terminado! 🎊</h2><p>Obtuviste ${score} de ${questions.length} puntos.</p>`;
+        feedbackDiv.innerHTML = "";
+        nextBtn.style.display = "none";
+    }
+}
+
+function checkAnswer(selected) {
+    const feedbackDiv = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const correct = questions[currentQuestion].correct;
+
+    if (selected === correct) {
+        score++;
+        document.getElementById("score").textContent = score;
+        feedbackDiv.innerHTML = questions[currentQuestion].correctMsg;
+    } else {
+        feedbackDiv.innerHTML = questions[currentQuestion].wrongMsg;
+    }
+
+    nextBtn.style.display = "inline-block";
+
+    const buttons = document.querySelectorAll(".option");
+    buttons.forEach(btn => btn.disabled = true);
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
